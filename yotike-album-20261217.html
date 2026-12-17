@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="YOTIKEのチケットを集めて、自分だけのライブアルバムとポスターをつくる。"><title>YOTIKE ALBUM — ライブの記憶を、コレクションに。</title><style>:root{--bg:#f7f8fa;--paper:#fff;--ink:#202b2a;--muted:#727c7c;--line:#e3e7e6;--green:#243f36;--orange:#d76c40}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{opacity:.45;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d78457;outline-offset:3px}button{border:0}header{height:86px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 42px;position:relative;z-index:2}.brand{font-size:27px;font-weight:900;letter-spacing:-1.5px;text-decoration:none;color:var(--ink);display:flex;gap:13px;align-items:center}.brand span{font-size:13px;font-weight:500;letter-spacing:3px;border-left:1px solid #bbc2bf;padding-left:14px}.brand i{font-size:10px;font-style:normal;letter-spacing:1px;background:#eef2ee;color:#486456;padding:3px 7px;border-radius:3px}nav{display:flex;gap:25px;align-items:center}nav a{color:#4e5855;text-decoration:none;font-size:14px}.iconbutton{background:none;color:#66716d;font-size:14px;padding:8px}.app{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 86px)}aside{background:#fff;border-right:1px solid var(--line);padding:35px 22px;display:flex;flex-direction:column;align-items:stretch}.sidebar-title{font-size:11px;letter-spacing:1.8px;color:#939c97;font-weight:700;margin:0 12px 15px;display:flex;justify-content:space-between;align-items:center}.sidebar-title button{background:none;font-size:22px;color:#78867c}.navitem{display:flex;gap:12px;align-items:center;width:100%;padding:13px 15px;border-radius:6px;font-size:14px;background:none;color:#66736b;text-align:left;margin-bottom:5px}.navitem.active{background:#eaf0e9;color:#344d3b;font-weight:700}.navitem span:last-child{margin-left:auto;font-size:12px}.sectiongap{margin-top:35px}.album-nav{background:none;display:block;text-align:left;padding:10px 12px;color:#68736c;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;border-left:2px solid transparent}.album-nav.current{color:var(--ink);font-weight:700;border-left-color:var(--orange);background:#fafaf7}.newAlbum{background:none;color:#45634e;border:1px dashed #cad2ca;padding:11px;margin:18px 8px;font-size:13px;border-radius:5px}.sidebar-foot{margin-top:auto;padding:60px 12px 0}.mini-mark{font:italic 900 42px Georgia,serif;color:#d6ded5}.sidebar-foot strong{font-size:13px}.sidebar-foot p{font-size:12px;line-height:1.9;color:#8b938f;margin:8px 0 15px}.textbutton{font-size:12px;color:#6e7c71;background:none;display:block;padding:5px 0;text-decoration:underline;text-underline-offset:4px}main{max-width:1480px;width:100%;padding:44px 48px 0;margin:auto}.eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;color:#7a867e}.page-top{display:flex;align-items:center;justify-content:space-between;gap:24px}h1{font-size:clamp(24px,2.4vw,35px);letter-spacing:-.06em;line-height:1.4;margin:10px 0 12px;font-weight:750}.lead{font-size:14px;color:var(--muted);margin:0}.mobilebreak{display:none}.primary{color:#fff;background:var(--green);padding:13px 20px;border-radius:5px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s}.primary:hover{background:#365747}.stats{display:flex;align-items:center;gap:38px;border-bottom:1px solid var(--line);padding:32px 0 27px;margin-bottom:32px}.stats>div{display:flex;align-items:baseline;gap:9px}.stats strong{font-size:29px;line-height:1;font-weight:500;letter-spacing:-1px}.stats span{font-size:10px;letter-spacing:1.4px;color:#7b867f}.stats .stat-note{margin-left:auto;align-items:center;gap:10px}.stat-note span{font-size:12px;letter-spacing:.02em}.orange-line{width:22px;height:1px;background:var(--orange)}.workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:26px;align-items:start}.collection,.posterpanel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:26px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.badge{font-size:10px;letter-spacing:.8px;padding:3px 7px;border-radius:3px;background:#f1f3f0;color:#808b80}.album-heading{display:flex;align-items:center;gap:8px;margin-top:16px}.album-heading input{font-size:22px;font-weight:700;letter-spacing:-.5px;border:1px solid transparent;background:transparent;width:100%;min-width:0;padding:5px 0;color:var(--ink)}.album-heading input:hover{border-bottom-color:#ccd4ce}.savebutton{color:#45604e;background:#eef2eb;padding:7px 12px;border-radius:4px;font-size:12px;white-space:nowrap}.collection-meta{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#8b938e;margin:8px 0 20px}.collection-meta span:first-child{letter-spacing:1px}.ticket-list{display:flex;flex-direction:column;gap:15px}.ticket-item{border:1px solid var(--line);border-radius:6px;background:#fcfdfc;overflow:hidden}.ticket-image-wrap{padding:12px 12px 0;background:#f2f4f1}.ticket-image-wrap img{width:100%;height:auto;display:block;aspect-ratio:2.4;object-fit:contain;filter:drop-shadow(0 3px 4px #0002)}.ticket-info{display:flex;align-items:center;justify-content:space-between;padding:12px;gap:10px}.ticket-title{font-size:13px;font-weight:700;margin:0;overflow-wrap:anywhere}.ticket-sub{font-size:11px;color:#879088;margin:3px 0 0}.ticket-actions{display:flex;gap:3px;flex-shrink:0}.ticket-actions button{font-size:12px;background:none;color:#7b897e;padding:5px;border-radius:3px}.ticket-actions button:hover{background:#e8ede6}.add-ticket{width:100%;border:1px dashed #cdd5cd;background:#fff;color:#6e7f70;padding:18px;font-size:13px;margin-top:18px;border-radius:5px}.add-ticket:hover{background:#f5f8f3}.import-note{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}.import-note strong{font-size:13px}.import-note p{font-size:12px;line-height:1.9;color:#8a948c;margin:6px 0 0}.posterpanel{position:sticky;top:20px}h2{font-size:20px;letter-spacing:-.04em;margin:16px 0 5px}.panel-desc{font-size:12px;color:#879087;margin:0 0 18px}.poster-stage{background:#ecefeb;padding:20px 27px;border-radius:4px;display:flex;justify-content:center;min-height:100px}canvas{display:block;width:100%;height:auto;box-shadow:0 6px 16px #17241d1a;max-width:360px}.settings{margin:20px 0}.settings label{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin:13px 0;gap:12px}.color-options{display:flex;align-items:center;gap:9px}.swatch{height:21px;width:21px;border-radius:50%;background:var(--swatch);border:1px solid #0002;outline:2px solid transparent;outline-offset:3px}.swatch.selected{outline-color:#829981}input[type=color]{width:25px;height:25px;padding:0;border:1px solid #d8ded7;background:none;border-radius:4px}select{appearance:none;background:#f6f8f4;border:1px solid #e3e8df;color:#6d796e;font-size:12px;padding:7px 25px 7px 10px;max-width:210px;background-image:linear-gradient(45deg,transparent 50%,#7a877c 50%),linear-gradient(135deg,#7a877c 50%,transparent 50%);background-position:calc(100% - 12px) 50%,calc(100% - 8px) 50%;background-size:4px 4px;background-repeat:no-repeat}.settings .check{justify-content:flex-start;gap:7px;color:#768273}input[type=checkbox]{accent-color:var(--green)}.full{width:100%}.export-meta{font-size:10px;text-align:center;color:#9aa196;margin-top:9px;letter-spacing:.5px}footer{border-top:1px solid var(--line);margin-top:40px;padding:23px 0;display:flex;gap:18px;font-size:10px;letter-spacing:1px;color:#8c968b}footer span:last-child{margin-left:auto}dialog{border:1px solid var(--line);border-radius:12px;max-width:550px;width:calc(100% - 32px);padding:28px;color:var(--ink);box-shadow:0 30px 100px #102d2933}dialog::backdrop{background:#152b2666;backdrop-filter:blur(5px)}.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:20px}.dialoghead h2{margin:6px 0 15px}dialog p,dialog li{font-size:14px;color:#718075;line-height:1.9}.dropzone{position:relative;display:flex;flex-direction:column;align-items:center;border:1px dashed #a9b7aa;border-radius:7px;background:#f6f9f4;padding:30px 15px;margin:20px 0;cursor:pointer}.dropzone.over{background:#e3eddd;border-color:#345e35}.dropzone input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.upload-icon{font-size:30px;font-weight:300;color:#7a957c}.dropzone strong{font-size:14px}.dropzone small{font-size:12px;color:#8e9a8e;margin-top:8px}.hint{font-size:12px!important}.empty{padding:55px 20px;text-align:center;color:#879286;font-size:14px;background:#f8faf6;border-radius:6px}.empty strong{display:block;color:#415d42;margin-bottom:7px}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#243c32;color:#fff;padding:13px 22px;box-shadow:0 4px 20px #0002;border-radius:6px;font-size:14px;max-width:90%;z-index:20}#importProgress{font-size:13px;color:#54714d}#fileInput:focus-visible{opacity:.2}button{touch-action:manipulation}@media(min-width:1600px){main{padding-top:50px}.poster-stage{padding:30px 50px}}@media(max-width:1100px){.app{grid-template-columns:185px 1fr}aside{padding:28px 12px}main{padding:30px 25px 0}.workspace{gap:18px;grid-template-columns:minmax(0,1fr) 300px}.collection,.posterpanel{padding:18px}.stat-note{display:none!important}.stats{gap:28px}.album-heading input{font-size:18px}.collection-meta{flex-direction:column;gap:3px}.poster-stage{padding:16px}.page-top{align-items:flex-start}.primary{padding:12px;font-size:13px}}@media(max-width:850px){.app{display:block}aside{border-right:0;border-bottom:1px solid var(--line);display:block;padding:12px 20px}.sidebar-title,.navitem,.sidebar-foot,.newAlbum{display:none}.sectiongap{margin:0}#albumNav{display:flex;gap:6px;overflow:auto}.album-nav{border-left:0;border-bottom:2px solid transparent;min-width:150px;width:auto;padding:9px 12px}.album-nav.current{border-bottom-color:var(--orange)}.workspace{grid-template-columns:minmax(0,1fr) minmax(260px,.9fr)}header{padding:0 24px;height:72px}.brand{font-size:24px}.brand i{display:none}main{padding-top:28px}}@media(max-width:620px){header{padding:0 18px;height:68px}.brand{gap:8px;font-size:23px}.brand span{font-size:10px;letter-spacing:2px;padding-left:9px}nav{gap:6px}nav a{font-size:11px}nav button{font-size:12px!important}main{padding:25px 16px 0}.page-top{display:block}h1{font-size:28px}.page-top .primary{margin-top:18px;width:100%}.lead{font-size:13px}.stats{padding:25px 0 20px;gap:25px;margin-bottom:20px}.stats strong{font-size:26px}.stats>div{gap:5px}.stats span{font-size:9px}.workspace{display:flex;flex-direction:column}.collection,.posterpanel{width:100%;padding:18px}.posterpanel{position:static}.album-heading input{font-size:19px}.collection-meta{font-size:10px}.ticket-info{padding:12px 9px}.ticket-title{font-size:12px}.ticket-actions{gap:0}.ticket-actions button{font-size:11px;padding:6px 4px}.poster-stage{padding:24px 45px}.sidebar-foot{display:none}footer{flex-wrap:wrap;font-size:9px;gap:8px}footer span:last-child{margin-left:0;width:100%}.mobilebreak{display:block}dialog{padding:22px}.settings label{font-size:14px}}
+
+.mobile-tools{display:none}.ticket-title{font-size:14px}.ticket-sub{font-size:12px}.ticket-actions button,.savebutton{font-size:13px}.panel-desc,.import-note p,.collection-meta{font-size:12px}.sidebar-foot p,.textbutton{font-size:12px}@media(max-width:850px){.mobile-tools{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}.mobile-tools button{background:none;color:#526b55;font-size:12px;padding:7px 0}}
+
+/* Week 11: metadata, search, and recoverable deletion. */
+.collection-tools{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:12px;margin-top:20px}
+.collection-tools label{font-size:14px;color:#5a6c60;display:flex;flex-direction:column;gap:6px;min-width:0}
+.collection-tools input,.collection-tools select{font:inherit;font-size:14px;width:100%;max-width:none;height:43px;border:1px solid #d5ded6;border-radius:5px;background-color:#fff;padding:9px 10px;color:#23372b;min-width:0}
+.collection-tools select{padding-right:24px}.filter-note{font-size:12px;color:#768476;line-height:1.8;margin:10px 0 18px}
+.undo-bar{background:#edf4eb;border:1px solid #cfdfca;border-radius:5px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:16px}.undo-bar[hidden]{display:none}.undo-bar button{font-size:14px;background:none;color:#294d2c;font-weight:700;white-space:nowrap;padding:8px 4px}
+.save-error{color:#a43c25!important}.ticket-info{flex-wrap:wrap}.ticket-actions{margin-left:auto;flex-wrap:wrap}.ticket-actions button{font-size:14px;min-height:38px;padding:6px 8px}.ticket-sub{line-height:1.7;overflow-wrap:anywhere}
+#editForm label{display:block;font-size:14px;font-weight:600;color:#4c5e51;margin:16px 0 5px}#editForm input{width:100%;min-width:0;padding:11px 12px;border:1px solid #cdd7ce;border-radius:5px;background:#fff;color:#263a2b;font-size:16px}#editForm .required{font-size:12px;color:#a45534;font-weight:400;margin-left:5px}.form-error{color:#a43c25;font-size:14px;min-height:20px}#editForm .primary{margin-top:8px}#editForm p{font-size:14px}
+@media(max-width:1100px){.collection-tools{grid-template-columns:1fr}.collection-meta{gap:6px}.ticket-actions{width:100%;justify-content:flex-end}}@media(max-width:620px){.collection-meta{font-size:12px}.ticket-actions button{min-height:42px;padding:7px 10px}.collection-tools{gap:12px}.poster-stage{padding:22px 32px}.savebutton{min-height:40px}}
+
+.album-heading>button{flex-shrink:0;white-space:nowrap}.album-heading input{flex:1}.album-heading{gap:7px}
+/* Collection overview and cross-album actions. */
+[hidden]{display:none!important}.album-overview{background:#fff;border:1px solid var(--line);border-radius:9px;padding:26px}.overview-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px}.overview-heading h2{margin-top:6px}.album-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}.album-card{border:1px solid #dde4de;border-radius:8px;text-align:left;background:#fff;padding:14px;color:#263b2d;transition:border-color .15s,transform .15s}.album-card:hover{border-color:#7d9e80;transform:translateY(-2px)}.album-card-cover{height:180px;background:#eef2ec;overflow:hidden;border-radius:4px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7b8c7d;font-size:13px;gap:5px}.album-card-cover img{width:100%;height:auto;max-height:76px;object-fit:contain;box-shadow:0 2px 8px #0002}.album-card>strong{display:block;font-size:17px;margin:13px 0 4px;overflow-wrap:anywhere}.album-card>span{font-size:12px;color:#7a8a7b;letter-spacing:1px}.album-overview>.textbutton{margin-top:24px;font-size:14px}.confirm-actions{display:flex;justify-content:flex-end;gap:18px;margin-top:24px}#transferForm>label{font-size:14px;display:block;margin-top:16px}#transferForm>select{font-size:16px;width:100%;max-width:none;margin:8px 0;padding:12px 30px 12px 12px}#transferForm fieldset{border:1px solid #d4dfd2;border-radius:5px;padding:12px 16px;margin-top:18px}#transferForm fieldset label{display:block;font-size:15px;margin:8px 0}#transferForm legend{font-size:14px}#posterHint{line-height:1.8;font-size:12px;color:#627761;margin-bottom:12px}.settings select{max-width:220px}.ticket-actions button{white-space:nowrap}#saveAlbum:disabled{background:transparent;color:#8b998b}.album-heading #saveAlbum{font-size:12px}.collection-meta [role=status]{letter-spacing:0}@media(max-width:620px){.overview-heading{align-items:flex-start;flex-direction:column}.album-overview{padding:20px}.album-cards{grid-template-columns:1fr}.ticket-actions{justify-content:flex-start;gap:4px}.ticket-actions button{background:#f0f4ee;padding:8px;font-size:13px}.settings select{max-width:210px}.album-heading #saveAlbum{padding:6px}.album-card-cover{height:190px}}
+</style></head>
+<body>
+<header><a class="brand" href="./">YOTIKE<span>ALBUM</span><i>BETA</i></a><nav><a href="https://grand-pika-bb221f.netlify.app/" target="_blank" rel="noopener">チケットをつくる</a><button class="iconbutton" id="help">使い方</button></nav></header>
+<div class="app"><aside><div class="sidebar-title">MY COLLECTION</div><button id="allAlbums" class="navitem active">▦ <span>アルバム</span><span id="albumCount">0</span></button><div class="sidebar-title sectiongap">YOUR ALBUMS <button id="newSmall" aria-label="アルバムを追加">＋</button></div><div id="albumNav"></div><button class="newAlbum" id="newAlbum">＋ 新しいアルバム</button><div class="mobile-tools"><button id="mobileNew">＋ アルバム</button><button id="mobileBackup">バックアップ保存</button><button id="mobileRestore">復元</button></div><div class="sidebar-foot"><div class="mini-mark">Y.</div><strong>思い出は、増えていく。</strong><p>この端末・ブラウザに保存します。<br>大切な記録はバックアップを。</p><button id="backup" class="textbutton">バックアップを書き出す</button><button id="restore" class="textbutton">バックアップを読み込む</button></div></aside>
+<main><div class="page-top"><div><div class="eyebrow">YOUR LIVE, YOUR COLLECTION</div><h1>ライブの記憶を、<br class="mobilebreak">コレクションに。</h1><p class="lead">あのチケットを集めて、自分だけのアルバムを。</p></div><button class="primary" id="topImport">＋ チケットを取り込む</button></div>
+<div class="stats"><div><strong id="totalTickets">0</strong><span>TICKETS</span></div><div><strong id="totalArtists">0</strong><span>ARTISTS</span></div><div><strong id="totalAlbums">0</strong><span>ALBUMS</span></div><div class="stat-note"><span class="orange-line"></span>一枚から、ひとつの物語へ。</div></div>
+<section id="albumOverview" class="album-overview" hidden><div class="overview-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2>すべてのアルバム</h2></div><button id="overviewNew" class="primary">＋ アルバムを作成</button></div><div id="albumCards" class="album-cards"></div><button id="backToAlbum" class="textbutton">編集中のアルバムに戻る</button></section><section class="workspace" id="editorWorkspace"><div class="collection"><div class="sectionhead"><div class="eyebrow">CURRENT ALBUM</div><span id="sampleBadge" class="badge">サンプル</span></div><div class="album-heading"><input id="albumTitle" aria-label="アルバム名" maxlength="60" value="2026 LIVE MEMORIES"><button id="saveAlbum" class="savebutton" disabled>今すぐ保存</button><button id="deleteAlbum" class="iconbutton" aria-label="このアルバムを削除">削除</button></div><div class="collection-meta"><span id="currentCount">3 TICKETS</span><span id="saveStatus" role="status" aria-live="polite">保存を確認中…</span></div>
+<div class="collection-tools"><label class="search-label" for="ticketSearch">アルバム内を検索<input id="ticketSearch" type="search" placeholder="公演名・アーティスト・会場・日付" autocomplete="off"></label><label for="ticketSort">並び順<select id="ticketSort"><option value="manual">手動の並び順</option><option value="date-desc">日付が新しい順</option><option value="date-asc">日付が古い順</option><option value="artist">アーティスト名順</option></select></label></div><p class="filter-note">検索は一覧だけに反映されます。ポスターには全チケットを配置します。</p><div id="undoBar" class="undo-bar" hidden><span>チケットを削除しました。</span><button id="undoDelete">元に戻す</button></div><div id="ticketList" class="ticket-list"></div><button id="addTicket" class="add-ticket">＋ このアルバムにチケットを追加</button><div class="import-note"><strong>YOTIKEとつながる。</strong><p>完成したチケット画像（PNG・JPEG・WebP）、またはYOTIKEのバックアップ（JSON）を取り込めます。</p></div></div>
+<div class="posterpanel"><div class="sectionhead"><div class="eyebrow">MAKE IT A POSTER</div><span class="badge">PREVIEW</span></div><h2>思い出を、一枚に。</h2><p class="panel-desc">アルバムをまとめて、飾れるポスターに。</p><div class="poster-stage"><canvas id="poster" width="1200" height="1600" aria-label="まとめポスターのプレビュー"></canvas></div><div class="settings"><label>背景色 <span class="color-options"><button class="swatch selected" data-color="#f5f1e8" style="--swatch:#f5f1e8" aria-label="アイボリー"></button><button class="swatch" data-color="#182c2a" style="--swatch:#182c2a" aria-label="深緑"></button><button class="swatch" data-color="#20242f" style="--swatch:#20242f" aria-label="ネイビー"></button><input type="color" id="posterColor" value="#f5f1e8" aria-label="自由な背景色"></span></label><label>レイアウト <select id="posterLayout"><option value="stack">チケットを縦に並べる</option><option value="grid">チケットを2列に並べる</option><option value="grid3">チケットを3列に並べる</option></select></label><label>書き出しサイズ<select id="posterSize"><option value="free">自動サイズ</option><option value="a4">A4縦（2480 × 3508）</option><option value="wallpaper">スマホ壁紙（1080 × 1920）</option><option value="portrait">SNS縦（1080 × 1350）</option><option value="square">正方形（1080 × 1080）</option></select></label><p id="posterHint" class="hint" role="status"></p><label class="check"><input type="checkbox" id="showDates" checked> 公演情報を添える</label></div><button id="download" class="primary full">ポスター画像を保存</button><div class="export-meta">PNG / 高解像度で書き出し</div></div></section>
+<footer>YOTIKE ALBUM <span>思い出をつくる。その先へ。</span><span>PROTOTYPE / 03</span></footer></main></div>
+<dialog id="importDialog"><div class="dialoghead"><div><div class="eyebrow">ADD YOUR MEMORIES</div><h2>チケットを取り込む</h2></div><button class="iconbutton" id="closeImport" aria-label="閉じる">✕</button></div><p>画像なら完成したチケットをそのまま。<br>YOTIKEのJSONなら公演情報と一緒に読み込めます。</p><label class="dropzone" id="dropzone"><span class="upload-icon">＋</span><strong>ファイルを選択 / ドロップ</strong><small>PNG・JPEG・WebP・JSON / 合計50MBまで</small><input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,.json" multiple></label><p class="hint">YOTIKEでは「バックアップを書き出す」でJSONを保存できます。読み込んだ写真は外部へ送信しません。</p><div id="importProgress" role="status"></div></dialog>
+<dialog id="helpDialog"><div class="dialoghead"><h2>アルバムのつくり方</h2><button id="closeHelp" class="iconbutton" aria-label="閉じる">✕</button></div><ol><li>「新しいアルバム」でアルバムを作成。</li><li>YOTIKEのチケット画像、またはバックアップJSONを取り込みます。</li><li>各チケットの「編集」で公演情報を補い、並び順を調整。変更は自動保存されます。別のアルバムへの移動・コピーも可能です。</li><li>右のプレビューで配色と書き出しサイズを決め、「ポスター画像を保存」。</li></ol><p>最初は架空の公演のサンプルを表示しています。サンプルも自由に編集できます。削除した直後は「元に戻す」で取り消せます。</p><p class="hint">記録はこの端末のブラウザ内に保存されます。別の端末には自動同期されません。ブラウザのデータ消去に備え、バックアップを残してください。</p></dialog>
+<dialog id="editDialog"><form id="editForm"><div class="dialoghead"><div><div class="eyebrow">EDIT MEMORY</div><h2>公演情報を編集</h2></div><button type="button" id="closeEdit" class="iconbutton" aria-label="編集画面を閉じる">✕</button></div><p>一覧とポスターに添える情報を編集します。元のチケット画像の文字は変わりません。</p><label for="editTitle">チケット名 <span class="required">必須</span></label><input id="editTitle" maxlength="100" required><label for="editArtist">アーティスト名</label><input id="editArtist" maxlength="60"><label for="editDate">公演日</label><input id="editDate" type="date" min="1900-01-01" max="2100-12-31"><label for="editVenue">会場</label><input id="editVenue" maxlength="90"><p id="editError" class="form-error" role="alert"></p><button class="primary full" type="submit">変更を保存</button></form></dialog>
+<dialog id="transferDialog"><form id="transferForm"><div class="dialoghead"><h2>別のアルバムへ</h2><button type="button" id="closeTransfer" class="iconbutton" aria-label="移動画面を閉じる">✕</button></div><p id="transferTitle"></p><label for="destinationAlbum">移動・コピー先</label><select id="destinationAlbum" required></select><fieldset><legend>操作</legend><label><input type="radio" name="transferMode" value="move" checked> 移動する</label><label><input type="radio" name="transferMode" value="copy"> コピーを残す</label></fieldset><p id="transferError" class="form-error" role="alert"></p><button type="submit" class="primary full">実行</button></form></dialog>
+<dialog id="confirmDialog"><h2 id="confirmHeading">確認</h2><p id="confirmMessage"></p><div class="confirm-actions"><button id="confirmCancel" class="iconbutton">キャンセル</button><button id="confirmAccept" class="primary">削除する</button></div></dialog>
+<input id="restoreInput" type="file" accept=".json" hidden><div id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div><script>'use strict';
+// Canvas-only YOTIKE renderer; no editor DOM, storage, or startup work.
+window.YotikeTicketRenderer = (()=>{
+const WIDTH=2400,HEIGHT=1000,PHOTO_WIDTH=1500;const imageCache=new Map();
+      const themes = {
+        paper: { paper: "#fffaf0", ink: "#202821", muted: "#73786f" },
+        night: { paper: "#202824", ink: "#fffaf0", muted: "#b5bcb2" },
+        blue: { paper: "#e8f0f0", ink: "#19313b", muted: "#5c7782" },
+        custom: { paper: "#fffaf0", ink: "#202821", muted: "#73786f" },
+      };
+      const fresh = () => ({
+        id: null,
+        layout: "classic",
+        artist: "",
+        tour: "",
+        date: "",
+        time: "",
+        venue: "",
+        seat: "",
+        caption: "",
+        memo: "",
+        theme: "paper",
+        backgroundColor: "#fffaf0",
+        accent: "#c75c32",
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        photo: "",
+        logo: "",
+        logoOriginal: "",
+        logoSize: 100,
+        logoX: 0,
+        logoY: 0,
+        bgColor: "#b0b0b0",
+        bgTolerance: 32,
+        bgMode: "all",
+      });
+      const validHex = (value) =>
+        typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value);
+      function normalizeRecord(record) {
+        return {
+          ...fresh(),
+          ...record,
+          backgroundColor: validHex(record.backgroundColor)
+            ? record.backgroundColor
+            : (themes[record.theme] || themes.paper).paper,
+        };
+      }
+      function luminance(hex) {
+        const channels = [1, 3, 5]
+          .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+          .map((c) =>
+            c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4,
+          );
+        return (
+          channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722
+        );
+      }
+      function contrast(a, b) {
+        const x = luminance(a),
+          y = luminance(b);
+        return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+      }
+      function ticketColors(record) {
+        const paper = validHex(record.backgroundColor)
+          ? record.backgroundColor
+          : (themes[record.theme] || themes.paper).paper;
+        const ink =
+          contrast("#000000", paper) >= contrast("#ffffff", paper)
+            ? "#000000"
+            : "#ffffff";
+        const accent =
+          contrast(record.accent, paper) >= 4.5 ? record.accent : ink;
+        return { paper, ink, muted: ink, accent };
+      }
+
+      function decodeImage(src) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            img.onload = img.onerror = null;
+            resolve(img);
+          };
+          img.onerror = () => {
+            img.onload = img.onerror = null;
+            reject(new Error("画像を読み込めませんでした。"));
+          };
+          img.src = src;
+        });
+      }
+      function getImage(src) {
+        if (!src) return Promise.resolve(null);
+        let entry = imageCache.get(src);
+        if (!entry) {
+          entry = { pixels: 0, promise: decodeImage(src) };
+          entry.promise.then(
+            (image) => {
+              entry.pixels = image.width * image.height;
+              while (
+                imageCache.size > 1 &&
+                [...imageCache.values()].reduce(
+                  (sum, item) => sum + item.pixels,
+                  0,
+                ) > 10000000
+              ) {
+                imageCache.delete(imageCache.keys().next().value);
+              }
+            },
+            () => {
+              if (imageCache.get(src) === entry) imageCache.delete(src);
+            },
+          );
+        }
+        imageCache.delete(src);
+        imageCache.set(src, entry);
+        while (imageCache.size > 8)
+          imageCache.delete(imageCache.keys().next().value);
+        return entry.promise;
+      }
+
+      function wrap(ctx, text, maxWidth) {
+        const lines = [];
+        let line = "";
+        for (const ch of text) {
+          if (ctx.measureText(line + ch).width > maxWidth && line) {
+            lines.push(line);
+            line = ch;
+          } else line += ch;
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+      function textBlock(
+        ctx,
+        text,
+        x,
+        y,
+        width,
+        size,
+        maxLines,
+        color,
+        weight = 700,
+      ) {
+        let fontSize = size,
+          lines;
+        do {
+          ctx.font =
+            weight +
+            " " +
+            fontSize +
+            'px "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif';
+          lines = wrap(ctx, text, width);
+          if (lines.length <= maxLines || fontSize <= 24) break;
+          fontSize -= 2;
+        } while (true);
+        ctx.fillStyle = color;
+        ctx.textBaseline = "top";
+        lines.slice(0, maxLines).forEach((line, i) => {
+          if (i === maxLines - 1 && lines.length > maxLines) {
+            while (ctx.measureText(line + "…").width > width)
+              line = line.slice(0, -1);
+            line += "…";
+          }
+          ctx.fillText(line, x, y + i * fontSize * 1.3);
+        });
+        return y + Math.min(lines.length, maxLines) * fontSize * 1.3;
+      }
+
+      const photoAreas = {
+        classic: [0, 0, PHOTO_WIDTH, HEIGHT],
+        poster: [0, 0, WIDTH, HEIGHT],
+        polaroid: [105, 105, 1160, 650],
+      };
+      function photoCrop(photo, record, [x, y, width, height]) {
+        const scale =
+          Math.max(width / photo.width, height / photo.height) * record.zoom;
+        const w = photo.width * scale,
+          h = photo.height * scale;
+        const extraX = Math.max(0, w - width),
+          extraY = Math.max(0, h - height);
+        return {
+          w,
+          h,
+          extraX,
+          extraY,
+          x: x + ((record.panX / 100 - 1) * extraX) / 2,
+          y: y + ((record.panY / 100 - 1) * extraY) / 2,
+        };
+      }
+      function drawPhotoArea(ctx, photo, record, x, y, width, height) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, width, height);
+        ctx.clip();
+        if (photo) {
+          const crop = photoCrop(photo, record, [x, y, width, height]);
+          ctx.drawImage(photo, crop.x, crop.y, crop.w, crop.h);
+        } else {
+          const gradient = ctx.createLinearGradient(
+            x,
+            y,
+            x + width,
+            y + height,
+          );
+          gradient.addColorStop(0, "#9baf98");
+          gradient.addColorStop(1, "#324c40");
+          ctx.fillStyle = gradient;
+          ctx.fillRect(x, y, width, height);
+          ctx.fillStyle = "#a3b29a";
+          ctx.beginPath();
+          ctx.arc(
+            x + width * 0.75,
+            y + height * 0.3,
+            height * 0.3,
+            0,
+            Math.PI * 2,
+          );
+          ctx.fill();
+          textBlock(
+            ctx,
+            "YOUR LIVE / YOUR MEMORY",
+            x + width * 0.05,
+            y + height * 0.65,
+            width * 0.8,
+            Math.min(58, width / 17),
+            2,
+            "#f6f5e7",
+            800,
+          );
+        }
+        ctx.restore();
+      }
+      function drawLogoArea(ctx, logo, record, x, y, width, height) {
+        if (!logo) return;
+        const scale =
+          (Math.min(width / logo.width, height / logo.height) *
+            (record.logoSize ?? 100)) /
+          100;
+        const w = logo.width * scale,
+          h = logo.height * scale;
+        ctx.drawImage(
+          logo,
+          x + (width - w) / 2 + (((record.logoX ?? 0) / 100) * (width - w)) / 2,
+          y +
+            (height - h) / 2 +
+            (((record.logoY ?? 0) / 100) * (height - h)) / 2,
+          w,
+          h,
+        );
+      }
+      function drawPoster(ctx, record, photo, logo, placeholder) {
+        drawPhotoArea(ctx, photo, record, ...photoAreas.poster);
+        // 全面写真でも、文字の後ろのグラデーションで読みやすさを保ちます。
+        const colors = ticketColors(record);
+        const rgb = [1, 3, 5]
+          .map((i) => parseInt(colors.paper.slice(i, i + 2), 16))
+          .join(",");
+        const shade = ctx.createLinearGradient(0, 290, 0, 480);
+        shade.addColorStop(0, "rgba(" + rgb + ",0)");
+        shade.addColorStop(1, colors.paper);
+        ctx.fillStyle = shade;
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+        ctx.fillStyle = "rgba(0,0,0,.22)";
+        ctx.fillRect(0, 0, WIDTH, 320);
+        textBlock(
+          ctx,
+          "LIVE ARCHIVE / ONE NIGHT, ONE MEMORY",
+          95,
+          65,
+          1450,
+          27,
+          1,
+          "#ffffff",
+        );
+        textBlock(ctx, record.caption, 95, 150, 1350, 42, 2, "#ffffff", 500);
+        drawLogoArea(ctx, logo, record, 1550, 60, 750, 330);
+        ctx.fillStyle = record.accent;
+        ctx.fillRect(95, 430, 120, 9);
+        textBlock(
+          ctx,
+          record.artist || "ARTIST NAME",
+          95,
+          485,
+          1510,
+          106,
+          2,
+          colors.ink,
+          900,
+        );
+        textBlock(
+          ctx,
+          record.tour || (placeholder ? "公演名・ツアー名" : ""),
+          95,
+          765,
+          1470,
+          44,
+          2,
+          colors.ink,
+          600,
+        );
+        textBlock(
+          ctx,
+          record.venue || (placeholder ? "会場名" : ""),
+          95,
+          900,
+          1470,
+          32,
+          1,
+          colors.muted,
+          500,
+        );
+        ctx.strokeStyle = colors.muted;
+        ctx.globalAlpha = 0.4;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(1690, 705);
+        ctx.lineTo(2305, 705);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        textBlock(
+          ctx,
+          record.date ? record.date.replaceAll("-", ".") : "YYYY.MM.DD",
+          1725,
+          745,
+          580,
+          58,
+          1,
+          colors.ink,
+          900,
+        );
+        textBlock(
+          ctx,
+          record.time ? "START " + record.time : "",
+          1725,
+          835,
+          580,
+          32,
+          1,
+          colors.ink,
+          600,
+        );
+        textBlock(
+          ctx,
+          record.seat ? "SEAT  " + record.seat : "",
+          1725,
+          895,
+          580,
+          25,
+          2,
+          colors.muted,
+          500,
+        );
+        textBlock(
+          ctx,
+          "PERSONAL MEMORY — NOT VALID FOR ENTRY",
+          95,
+          970,
+          1400,
+          17,
+          1,
+          colors.muted,
+          400,
+        );
+      }
+      function drawPolaroid(ctx, record, photo, logo, placeholder) {
+        const colors = ticketColors(record);
+        ctx.fillStyle = colors.paper;
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+        // 一枚の写真を白い額縁に収め、下側に手書きメモのような余白を残します。
+        ctx.save();
+        ctx.shadowColor = "#00000030";
+        ctx.shadowBlur = 25;
+        ctx.shadowOffsetY = 12;
+        ctx.fillStyle = "#fffdf8";
+        ctx.fillRect(65, 65, 1240, 865);
+        ctx.restore();
+        drawPhotoArea(ctx, photo, record, ...photoAreas.polaroid);
+        textBlock(
+          ctx,
+          record.caption || (placeholder ? "この日のひとことを残そう" : ""),
+          110,
+          800,
+          1130,
+          40,
+          2,
+          "#344a3d",
+          500,
+        );
+        textBlock(
+          ctx,
+          "LIVE ARCHIVE / PHOTO DIARY",
+          110,
+          900,
+          1100,
+          18,
+          1,
+          "#80877b",
+          500,
+        );
+        const x = 1410,
+          width = 870;
+        textBlock(
+          ctx,
+          "A NIGHT TO REMEMBER",
+          x,
+          75,
+          width,
+          25,
+          1,
+          colors.accent,
+        );
+        const artistBottom = textBlock(
+          ctx,
+          record.artist || "ARTIST NAME",
+          x,
+          135,
+          width,
+          78,
+          2,
+          colors.ink,
+          900,
+        );
+        const tourBottom = record.tour
+          ? textBlock(
+              ctx,
+              record.tour,
+              x,
+              artistBottom + 24,
+              width,
+              36,
+              2,
+              colors.ink,
+              600,
+            )
+          : artistBottom;
+        const logoTop = Math.max(280, tourBottom + 28);
+        drawLogoArea(ctx, logo, record, x, logoTop, width, 680 - logoTop);
+        textBlock(
+          ctx,
+          record.date ? record.date.replaceAll("-", ".") : "YYYY.MM.DD",
+          x,
+          715,
+          width,
+          68,
+          1,
+          colors.ink,
+          900,
+        );
+        textBlock(
+          ctx,
+          record.time ? "START " + record.time : "",
+          x,
+          807,
+          width,
+          28,
+          1,
+          colors.accent,
+        );
+        textBlock(
+          ctx,
+          record.venue || (placeholder ? "会場名" : ""),
+          x,
+          855,
+          width,
+          34,
+          2,
+          colors.ink,
+          500,
+        );
+        textBlock(
+          ctx,
+          record.seat ? "SEAT  " + record.seat : "",
+          x,
+          950,
+          width,
+          24,
+          1,
+          colors.muted,
+          500,
+        );
+        textBlock(
+          ctx,
+          "PERSONAL MEMORY — NOT VALID FOR ENTRY",
+          75,
+          975,
+          1200,
+          16,
+          1,
+          colors.muted,
+          400,
+        );
+      }
+      async function drawTicket(
+        canvas,
+        record,
+        placeholder = false,
+        shouldDraw = () => true,
+      ) {
+        const [photo, logo] = await Promise.all([
+          getImage(record.photo),
+          getImage(record.logo),
+        ]);
+        if (!shouldDraw()) return;
+        const ctx = canvas.getContext("2d"),
+          colors = ticketColors(record);
+        ctx.save();
+        ctx.scale(canvas.width / WIDTH, canvas.height / HEIGHT);
+        if (record.layout === "poster" || record.layout === "polaroid") {
+          if (record.layout === "poster")
+            drawPoster(ctx, record, photo, logo, placeholder);
+          else drawPolaroid(ctx, record, photo, logo, placeholder);
+          ctx.restore();
+          return;
+        }
+        ctx.fillStyle = colors.paper;
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, PHOTO_WIDTH, HEIGHT);
+        ctx.clip();
+        if (photo) {
+          const crop = photoCrop(photo, record, photoAreas.classic);
+          ctx.drawImage(photo, crop.x, crop.y, crop.w, crop.h);
+        } else {
+          ctx.fillStyle = "#c9d1bd";
+          ctx.fillRect(0, 0, PHOTO_WIDTH, HEIGHT);
+          ctx.fillStyle = "#b6c0a7";
+          ctx.beginPath();
+          ctx.arc(1200, 150, 560, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#9eac93";
+          ctx.beginPath();
+          ctx.moveTo(0, 780);
+          ctx.lineTo(740, 350);
+          ctx.lineTo(PHOTO_WIDTH, 1000);
+          ctx.lineTo(0, 1000);
+          ctx.fill();
+          textBlock(
+            ctx,
+            "YOUR LIVE\nYOUR MEMORY".replace("\n", " / "),
+            105,
+            710,
+            1100,
+            64,
+            2,
+            "#344a3d",
+          );
+          if (placeholder)
+            textBlock(
+              ctx,
+              "左の欄から思い出の写真を選んでください",
+              110,
+              895,
+              1250,
+              32,
+              1,
+              "#344a3d",
+              400,
+            );
+        }
+        ctx.restore();
+        ctx.strokeStyle = colors.muted;
+        ctx.globalAlpha = 0.35;
+        ctx.setLineDash([10, 12]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(PHOTO_WIDTH + 16, 28);
+        ctx.lineTo(PHOTO_WIDTH + 16, HEIGHT - 28);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        const x = 1570,
+          width = 750;
+        textBlock(
+          ctx,
+          "LIVE MEMORY / 記念チケット",
+          x,
+          42,
+          width,
+          23,
+          1,
+          colors.accent,
+          700,
+        );
+        const artistBottom = textBlock(
+          ctx,
+          record.artist || "ARTIST NAME",
+          x,
+          100,
+          width,
+          64,
+          2,
+          colors.ink,
+          900,
+        );
+        const tourTop = artistBottom + 24;
+        const tourBottom = record.tour
+          ? textBlock(ctx, record.tour, x, tourTop, width, 32, 2, colors.ink)
+          : artistBottom;
+        // ロゴの高さを固定せず、実際の文字の下から日付の上までの余白を使います。
+        const logoTop = Math.max(225, tourBottom + 24);
+        const logoBox = { x, y: logoTop, width, height: 675 - logoTop };
+        if (logo) {
+          drawLogoArea(
+            ctx,
+            logo,
+            record,
+            logoBox.x,
+            logoBox.y,
+            logoBox.width,
+            logoBox.height,
+          );
+        } else if (placeholder) {
+          ctx.strokeStyle = colors.muted;
+          ctx.globalAlpha = 0.35;
+          ctx.setLineDash([8, 8]);
+          ctx.strokeRect(x, logoBox.y, width, logoBox.height);
+          ctx.setLineDash([]);
+          ctx.globalAlpha = 1;
+          textBlock(
+            ctx,
+            "好きな画像を追加できます（任意）",
+            x + 40,
+            logoBox.y + logoBox.height / 2 - 18,
+            width - 80,
+            30,
+            1,
+            colors.muted,
+            400,
+          );
+        }
+        const date = record.date
+          ? record.date.replaceAll("-", ".")
+          : "YYYY.MM.DD";
+        textBlock(ctx, date, x, 700, width, 60, 1, colors.ink, 900);
+        textBlock(
+          ctx,
+          record.time ? "START " + record.time : "",
+          x,
+          780,
+          width,
+          26,
+          1,
+          colors.accent,
+        );
+        textBlock(
+          ctx,
+          record.venue || (placeholder ? "会場名" : ""),
+          x,
+          825,
+          width,
+          32,
+          2,
+          colors.ink,
+        );
+        ctx.strokeStyle = colors.muted;
+        ctx.globalAlpha = 0.4;
+        ctx.beginPath();
+        ctx.moveTo(x, 916);
+        ctx.lineTo(x + width, 916);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        textBlock(
+          ctx,
+          record.seat ? "SEAT  " + record.seat : "",
+          x,
+          930,
+          width,
+          24,
+          1,
+          colors.ink,
+          500,
+        );
+        // 写真上の文字は影で読みやすくします。
+        if (record.caption) {
+          ctx.save();
+          ctx.shadowColor = "#000";
+          ctx.shadowBlur = 8;
+          ctx.shadowOffsetY = 2;
+          textBlock(
+            ctx,
+            record.caption,
+            55,
+            35,
+            PHOTO_WIDTH - 110,
+            32,
+            2,
+            "#ffffff",
+            700,
+          );
+          ctx.restore();
+        }
+        textBlock(
+          ctx,
+          "PERSONAL MEMORY — NOT VALID FOR ENTRY",
+          x,
+          970,
+          width,
+          16,
+          1,
+          colors.muted,
+          400,
+        );
+        ctx.restore();
+      }
+
+return {async render(record){const canvas=document.createElement('canvas');canvas.width=WIDTH;canvas.height=HEIGHT;await drawTicket(canvas,normalizeRecord(record));return canvas;}};
+})();
+</script><script>'use strict';
+const $=id=>document.getElementById(id);
+const uid=()=>globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
+let state={albums:[],current:''},db,busy=false,paintVersion=0,toastTimer;
+let saveRevision=0,saveTimer,undoEntry=null,editTarget=null;
+let transferTarget=null,overviewVisible=false,previewTimer;
+
+const current=()=>state.albums.find(a=>a.id===state.current);
+function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4500)}
+function image(src){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(new Error('画像を開けませんでした。'));i.src=src})}
+function safeImage(s){return typeof s==='string'&&s.length<22*1024*1024&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s)}
+function color(s){return typeof s==='string'&&/^#[0-9a-f]{6}$/i.test(s)}
+function text(s,n=100){return typeof s==='string'?s.slice(0,n):''}
+function ticketNode(t,index,total){
+ const item=document.createElement('article');item.className='ticket-item';
+ const wrap=document.createElement('div');wrap.className='ticket-image-wrap';
+ const img=document.createElement('img');img.src=t.image;img.alt=t.title+'のチケット';img.loading='lazy';wrap.append(img);
+ const info=document.createElement('div');info.className='ticket-info';
+ const meta=document.createElement('div');const title=document.createElement('p');title.className='ticket-title';title.textContent=t.title;
+ const sub=document.createElement('p');sub.className='ticket-sub';sub.textContent=[t.artist,t.date,t.venue].filter(Boolean).join(' / ')||'「編集」から公演情報を追加できます';meta.append(title,sub);
+ const actions=document.createElement('div');actions.className='ticket-actions';
+ for(const [label,aria,fn,disabled] of [['編集','公演情報を編集',()=>openTicketEditor(t.id),false],['前へ','チケットを前へ移動',()=>moveTicket(index,-1),index===0],['次へ','チケットを次へ移動',()=>moveTicket(index,1),index===total-1],['移動・コピー','別のアルバムへ移動またはコピー',()=>openTransfer(t.id),state.albums.length<2],['削除','チケットをアルバムから削除',()=>removeTicket(index),false]]){
+  const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-label',aria);b.disabled=disabled||busy;b.onclick=fn;actions.append(b);
+ }
+ info.append(meta,actions);item.append(wrap,info);return item;
+}
+function refresh(){if(overviewVisible)renderOverview();const a=current();if(!a)return;$('albumTitle').value=a.title;$('sampleBadge').hidden=!a.sample;$('currentCount').textContent=`${a.tickets.length} TICKETS`;$('posterColor').value=a.color;$('posterLayout').value=a.layout;$('showDates').checked=a.showDates;$('posterSize').value=a.posterSize||'free';$('albumCount').textContent=state.albums.length;$('totalAlbums').textContent=state.albums.length;const tickets=state.albums.flatMap(x=>x.tickets);$('totalTickets').textContent=tickets.length;$('totalArtists').textContent=new Set(tickets.map(t=>t.artist).filter(Boolean)).size;renderTicketList();$('albumNav').replaceChildren(...state.albums.map(album=>{const b=document.createElement('button');b.className='album-nav'+(album.id===a.id?' current':'');b.textContent=album.title;b.title=album.title;b.onclick=()=>{if(busy)return;state.current=album.id;showEditor();$('ticketSort').value='manual';$('ticketSearch').value='';refresh();persist()};return b}));document.querySelectorAll('.swatch').forEach(b=>b.classList.toggle('selected',b.dataset.color===a.color));renderPoster().catch(()=>toast('ポスターを描画できませんでした。画像を確認してください。'))}
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('yotike-album-studio',1);r.onupgradeneeded=()=>r.result.createObjectStore('app');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function readDB(){return new Promise((resolve,reject)=>{const tx=db.transaction('app','readonly');const r=tx.objectStore('app').get('state');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function persist(){
+ clearTimeout(saveTimer);const revision=++saveRevision;
+ setSaveStatus('保存中…');
+ if(!db){setSaveStatus('端末に未保存・バックアップを残してください',true);return false}
+ try{
+  // IndexedDB takes a structured copy synchronously when put() is called.
+  await new Promise((resolve,reject)=>{const tx=db.transaction('app','readwrite');tx.objectStore('app').put(state,'state');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});
+  if(revision===saveRevision)setSaveStatus('この端末に自動保存済み');return true;
+ }catch{
+  if(revision===saveRevision)setSaveStatus('保存できません・バックアップを残してください',true);
+  toast('端末に保存できませんでした。バックアップを書き出してください。');return false;
+ }
+}
+function changed(){refresh();persist()}
+function moveTicket(index,delta){if(busy)return;$('ticketSort').value='manual';const a=current(),j=index+delta;if(j<0||j>=a.tickets.length)return;[a.tickets[index],a.tickets[j]]=[a.tickets[j],a.tickets[index]];changed()}
+async function removeTicket(i){
+ if(busy)return;const a=current();const ticket=a.tickets[i];if(!ticket)return;
+ if(!await askConfirmation('チケットを削除','このアルバムから削除します。元のYOTIKEの記録は削除されません。直後なら元に戻せます。'))return;
+ const actualIndex=a.tickets.findIndex(t=>t.id===ticket.id);if(actualIndex<0)return;undoEntry={albumId:a.id,ticket:{...ticket},index:actualIndex};a.tickets.splice(actualIndex,1);$('undoBar').hidden=false;changed();
+}
+function newAlbum(){if(busy)return;if(state.albums.length>=50)return toast('アルバムは50件までです。');$('ticketSort').value='manual';$('ticketSearch').value='';const a={id:uid(),title:'新しいライブアルバム',color:'#f5f1e8',layout:'stack',showDates:true,tickets:[],sample:false};state.albums.push(a);state.current=a.id;showEditor();changed();$('albumTitle').focus();$('albumTitle').select()}
+function clipped(ctx,s,x,y,w){let value=String(s);while(value.length&&ctx.measureText(value).width>w)value=value.slice(0,-1);ctx.fillText(value.length<s.length?value.slice(0,-1)+'…':value,x,y)}
+function palette(bg){const rgb=[1,3,5].map(i=>parseInt(bg.slice(i,i+2),16)/255);const l=rgb.map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*l[0]+.7152*l[1]+.0722*l[2]>.179?'#23352c':'#ffffff'}
+async function renderPoster(exportOnly=false){
+ const version=exportOnly?paintVersion:++paintVersion;
+ const source=current();if(!source)return;const a={...source,tickets:source.tickets.map(t=>({...t}))};
+ const plan=posterPlan(a),{w,h,columns,rows,margin,gap,top,cellW,cellH,metaHeight}=plan;
+ const scale=exportOnly?1:Math.min(1,800/w,2600/h);const canvas=document.createElement('canvas');canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);const ctx=canvas.getContext('2d');ctx.scale(scale,scale);
+ ctx.fillStyle=a.color;ctx.fillRect(0,0,w,h);const ink=palette(a.color),f=w/1200;
+ ctx.fillStyle=ink;ctx.font=`600 ${18*f}px sans-serif`;ctx.fillText('YOTIKE  /  LIVE COLLECTION',margin,80*f);ctx.globalAlpha=.3;ctx.fillRect(margin,110*f,w-2*margin,Math.max(1,f));ctx.globalAlpha=1;
+ ctx.font=`700 ${44*f}px sans-serif`;clipped(ctx,a.title,margin,185*f,w-2*margin);ctx.font=`${18*f}px sans-serif`;ctx.globalAlpha=.7;ctx.fillText(`${a.tickets.length} TICKETS  ·  MY LIVE MEMORIES`,margin,225*f);ctx.globalAlpha=1;
+ for(let i=0;i<a.tickets.length;i++){
+  if(!exportOnly&&version!==paintVersion){canvas.width=canvas.height=0;return}
+  const t=a.tickets[i],im=await image(t.image),x=margin+(i%columns)*(cellW+gap),y=top+Math.floor(i/columns)*(cellH+gap),available=cellH-metaHeight;
+  const fit=Math.min(cellW/im.width,available/im.height),iw=im.width*fit,ih=im.height*fit;ctx.save();ctx.shadowColor='#00000020';ctx.shadowBlur=10*f;ctx.shadowOffsetY=4*f;ctx.drawImage(im,x+(cellW-iw)/2,y+(available-ih)/2,iw,ih);ctx.restore();
+  if(a.showDates){ctx.font=`${Math.min(18*f,Math.max(8,cellW/27),metaHeight*.45)}px sans-serif`;ctx.fillStyle=ink;ctx.globalAlpha=.8;clipped(ctx,[t.date,t.artist,t.title].filter(Boolean).join(' / '),x,y+available+metaHeight*.65,cellW);ctx.globalAlpha=1}
+ }
+ if(!exportOnly&&version!==paintVersion){canvas.width=canvas.height=0;return}
+ if(!a.tickets.length){ctx.font=`${24*f}px sans-serif`;ctx.fillText('YOUR MEMORIES START HERE.',margin,380*f)}
+ ctx.fillStyle=ink;ctx.globalAlpha=.35;ctx.fillRect(margin,h-80*f,w-2*margin,Math.max(1,f));ctx.font=`${16*f}px sans-serif`;ctx.fillText('YOTIKE ALBUM',margin,h-40*f);ctx.globalAlpha=1;
+ if(exportOnly)return canvas;
+ const out=$('poster');out.width=canvas.width;out.height=canvas.height;out.getContext('2d').drawImage(canvas,0,0);canvas.width=canvas.height=0;
+ $('posterHint').textContent=`${w} × ${Math.round(h)} px / ${columns}列${a.posterSize&&a.posterSize!=='free'?'（固定サイズは枚数に合わせて自動配置）':plan.adjusted?'（長くなりすぎないよう自動配置）':''}${a.tickets.length>20&&a.posterSize&&a.posterSize!=='free'?'。枚数が多いと小さくなります。細部を残すなら自動サイズを選んでください。':''}`;
+}
+function sampleTicket(index){const c=document.createElement('canvas');c.width=1440;c.height=600;const x=c.getContext('2d');const colors=[['#081e38','#02dce8','#142c30'],['#3e171e','#ff7749','#322020'],['#24204d','#ac81ff','#252336']][index];x.fillStyle=colors[0];x.fillRect(0,0,1440,600);const g=x.createLinearGradient(0,0,900,600);g.addColorStop(0,colors[0]);g.addColorStop(.6,colors[1]);g.addColorStop(1,colors[0]);x.fillStyle=g;x.fillRect(0,0,900,600);for(let i=0;i<12;i++){x.save();x.translate(i*90-60,0);x.rotate((i-5)*.15);x.fillStyle=i%2?'#ffffff20':colors[1]+'70';x.fillRect(-8,0,15,1100);x.restore()}x.fillStyle='#07151dda';for(let i=0;i<24;i++){const xx=i*41;const yy=480+Math.sin(i*3)*25;x.beginPath();x.arc(xx,yy,20,0,Math.PI*2);x.fill();x.fillRect(xx-20,yy,40,140)}x.fillStyle=colors[2];x.fillRect(900,0,540,600);x.strokeStyle='#ffffff30';x.setLineDash([8,9]);x.beginPath();x.moveTo(915,20);x.lineTo(915,580);x.stroke();x.setLineDash([]);x.fillStyle=colors[1];x.font='bold 16px sans-serif';x.fillText('LIVE MEMORY / SAMPLE',950,55);x.fillStyle='#fff';x.font='bold 45px sans-serif';x.fillText(['BLUE HORIZON','SUNSET CLUB','NIGHT PARADE'][index],950,135);x.font='17px sans-serif';x.fillText(['A NIGHT TO REMEMBER','LIVE TOUR 2026','SUMMER SESSION'][index],950,180);x.font='italic bold 72px Georgia';x.fillStyle=colors[1];x.fillText(['HORIZON','SUNSET','PARADE'][index],950,300);x.fillStyle='#fff';x.font='bold 35px sans-serif';x.fillText(['2026.09.06','2026.08.23','2026.07.18'][index],950,435);x.font='20px sans-serif';x.fillText(['TOKYO / LIVE HALL','OSAKA / MUSIC HALL','SAPPORO / LIVE HOUSE'][index],950,478);x.fillStyle='#ffffff66';x.font='13px sans-serif';x.fillText('FICTIONAL EVENT / DEMO TICKET',950,560);return c.toDataURL('image/png')}
+function makeSample(){const a={id:uid(),title:'2026 LIVE MEMORIES',color:'#f5f1e8',layout:'stack',showDates:true,sample:true,tickets:['BLUE HORIZON','SUNSET CLUB','NIGHT PARADE'].map((title,i)=>({id:uid(),title,artist:title,date:['2026-09-06','2026-08-23','2026-07-18'][i],venue:['TOKYO LIVE HALL','OSAKA MUSIC HALL','SAPPORO LIVE HOUSE'][i],image:sampleTicket(i)}))};return {albums:[a],current:a.id}}
+async function renderOriginal(record){const canvas=await window.YotikeTicketRenderer.render(record);try{return encodeTicketCanvas(canvas)}finally{canvas.width=canvas.height=0}}
+function cleanRecord(r){if(!r||typeof r!=='object'||!text(r.artist,60).trim()||(!r.date||!validDate(r.date))||!safeImage(r.photo))throw new Error('公演情報・写真の形式を確認してください。');for(const k of ['logo','logoOriginal'])if(r[k]&&!safeImage(r[k]))throw new Error('ロゴの画像形式を確認してください。');const out={};for(const k of ['artist','tour','date','time','venue','seat','caption','memo'])out[k]=text(r[k],k==='memo'?3000:100);for(const k of ['photo','logo','logoOriginal'])out[k]=r[k]||'';out.theme=['paper','night','blue','custom'].includes(r.theme)?r.theme:'paper';out.accent=color(r.accent)?r.accent:'#dc733d';out.backgroundColor=color(r.backgroundColor)?r.backgroundColor:({paper:'#fffaf0',night:'#202824',blue:'#e8f0f0',custom:'#fffaf0'}[out.theme]);out.layout=['classic','poster','polaroid'].includes(r.layout)?r.layout:'classic';for(const [k,min,max,def] of [['zoom',1,3,1],['panX',-100,100,0],['panY',-100,100,0],['logoSize',30,100,100],['logoX',-100,100,0],['logoY',-100,100,0]])out[k]=Number.isFinite(r[k])?Math.min(max,Math.max(min,r[k])):def;return out}
+async function readImageFile(file){
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw new Error('対応する画像かJSONを選んでください。');
+ const src=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('ファイルを読み込めませんでした。'));r.readAsDataURL(file)});
+ const im=await image(src);if(im.width*im.height>40000000)throw new Error('画像が大きすぎます。40メガピクセル以下にしてください。');
+ const c=document.createElement('canvas'),scale=Math.min(1,2400/im.width,1600/im.height);c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ try{const result=encodeTicketCanvas(c);return scale===1&&src.length<result.length?src:result}finally{c.width=c.height=0}
+}
+async function importFiles(files){if(busy||!files.length)return;busy=true;const target=current();$('importProgress').textContent='読み込み中…';$('download').disabled=true;try{if(files.reduce((n,f)=>n+f.size,0)>50*1024*1024)throw new Error('ファイルの合計は50MB以下にしてください。');const incoming=[];for(const file of files){if(file.name.toLowerCase().endsWith('.json')){const data=JSON.parse(await file.text());if(data.app!=='live-archive'||data.version!==1||!Array.isArray(data.records)||!data.records.length||data.records.length>60)throw new Error('YOTIKEのバックアップJSONを選んでください（一度に60公演まで）。');for(let i=0;i<data.records.length;i++){const raw=data.records[i],r=cleanRecord(raw);$('importProgress').textContent=`チケットを描画中… ${i+1} / ${data.records.length}`;const sourceId=typeof raw.id==='string'?raw.id:'';if(sourceId&&[...target.tickets,...incoming].some(t=>t.sourceId===sourceId))continue;const png=await renderOriginal(r);incoming.push({id:uid(),sourceId,title:r.artist+(r.tour?' / '+r.tour:''),artist:r.artist,date:r.date,venue:r.venue,image:png})}}else{incoming.push({id:uid(),title:text(file.name.replace(/\.[^.]+$/,''),100),artist:'',date:'',venue:'',image:await readImageFile(file)})}}if(target.tickets.length+incoming.length>60)throw new Error('1アルバムは60枚までです。別のアルバムを作ってください。');target.tickets.push(...incoming);target.sample=false;refresh();const saved=await persist();$('importDialog').close();toast(incoming.length?`${incoming.length}枚を取り込みました。${saved?'端末に保存しました。':'バックアップを残してください。'}`:'同じ記録は既に取り込まれています。')}catch(e){$('importProgress').textContent=e instanceof SyntaxError?'JSONを読み込めませんでした。ファイルを確認してください。':e.message}finally{busy=false;$('download').disabled=false;$('fileInput').value='';renderTicketList()}}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+function validState(raw,preserveIds=false){if(!raw||!Array.isArray(raw.albums)||!raw.albums.length||raw.albums.length>50)throw new Error('アルバムの形式が正しくありません。');const albums=raw.albums.map(a=>{if(!a||!Array.isArray(a.tickets)||a.tickets.length>60)throw new Error('チケットの形式が正しくありません。');return {id:preserveIds&&typeof a.id==='string'?a.id:uid(),title:text(a.title,60).trim()||'ライブアルバム',color:color(a.color)?a.color:'#f5f1e8',layout:['grid','grid3'].includes(a.layout)?a.layout:'stack',posterSize:['a4','wallpaper','portrait','square'].includes(a.posterSize)?a.posterSize:'free',showDates:a.showDates!==false,sample:!!a.sample,tickets:a.tickets.map(t=>{if(!t||!safeImage(t.image))throw new Error('画像データが正しくありません。');return {id:preserveIds&&typeof t.id==='string'?t.id:uid(),sourceId:text(t.sourceId,150),title:text(t.title,100),artist:text(t.artist,60),date:text(t.date,10),venue:text(t.venue,90),image:t.image}})}});return {albums,current:preserveIds&&albums.some(a=>a.id===raw.current)?raw.current:albums[0].id}}
+function setSaveStatus(message,error=false){$('saveStatus').textContent=message;$('saveStatus').classList.toggle('save-error',error);$('saveAlbum').disabled=busy||(!error&&!message.includes('待ち'))}
+function matchesTicket(ticket,query){
+ const normalize=value=>String(value||'').normalize('NFKC').toLocaleLowerCase('ja').replace(/\s+/g,' ').trim();
+ const q=normalize(query);if(!q)return true;
+ const haystack=normalize([ticket.title,ticket.artist,ticket.date,ticket.venue].join(' '));
+ return q.split(' ').every(word=>haystack.includes(word));
+}
+function renderTicketList(){
+ const a=current();if(!a)return;const q=$('ticketSearch').value||'';
+ const visible=a.tickets.map((t,i)=>({t,i})).filter(({t})=>matchesTicket(t,q));
+ $('ticketList').replaceChildren(...visible.map(({t,i})=>ticketNode(t,i,a.tickets.length)));
+ $('currentCount').textContent=q.trim()?`${visible.length} / ${a.tickets.length} TICKETS`:`${a.tickets.length} TICKETS`;
+ if(!visible.length){const p=document.createElement('div');p.className='empty';const strong=document.createElement('strong');strong.textContent=a.tickets.length?'見つかりませんでした':'最初の一枚を、ここに。';p.append(strong,a.tickets.length?'別の言葉で検索してみてください。':'チケットを取り込んでアルバムを始めましょう。');$('ticketList').append(p)}
+}
+function orderedTickets(tickets,order){
+ const list=[...tickets];if(order==='manual')return list;
+ return list.sort((a,b)=>{
+  if(order==='artist')return (a.artist||'').localeCompare(b.artist||'','ja')||a.title.localeCompare(b.title,'ja');
+  if(!a.date&&!b.date)return 0;if(!a.date)return 1;if(!b.date)return -1;
+  return order==='date-asc'?a.date.localeCompare(b.date):b.date.localeCompare(a.date);
+ });
+}
+function sortCurrent(){if(busy)return;const order=$('ticketSort').value;if(order==='manual')return;current().tickets=orderedTickets(current().tickets,order);changed();toast('一覧とポスターの並び順を変更しました。')}
+function validDate(value){if(!value)return true;if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const d=new Date(value+'T00:00:00Z');return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value&&value>='1900-01-01'&&value<='2100-12-31'}
+function metadata(fields){const title=text(fields.title,100).trim();if(!title)throw new Error('チケット名を入力してください。');if(!validDate(fields.date))throw new Error('公演日を確認してください。');return {title,artist:text(fields.artist,60).trim(),date:fields.date||'',venue:text(fields.venue,90).trim()}}
+function openTicketEditor(id){
+ if(busy)return;const a=current(),t=a.tickets.find(t=>t.id===id);if(!t)return;
+ editTarget={albumId:a.id,ticketId:id};$('editTitle').value=t.title;$('editArtist').value=t.artist||'';$('editDate').value=t.date||'';$('editVenue').value=t.venue||'';$('editError').textContent='';$('editDialog').showModal();$('editTitle').focus();
+}
+function saveTicketMetadata(event){
+ event.preventDefault();if(busy||!editTarget)return;
+ try{const values=metadata({title:$('editTitle').value,artist:$('editArtist').value,date:$('editDate').value,venue:$('editVenue').value});const a=state.albums.find(a=>a.id===editTarget.albumId),t=a?.tickets.find(t=>t.id===editTarget.ticketId);if(!t)throw new Error('チケットが見つかりません。');Object.assign(t,values);$('editDialog').close();editTarget=null;changed();toast('公演情報を更新しました。元の画像はそのまま残ります。')}catch(error){$('editError').textContent=error.message}
+}
+function undoTicketDelete(){
+ if(busy||!undoEntry)return;const a=state.albums.find(a=>a.id===undoEntry.albumId);
+ if(!a){undoEntry=null;$('undoBar').hidden=true;return toast('元のアルバムが削除されているため復元できません。')}
+ if(a.tickets.length>=60)return toast('アルバムが60枚に達しています。空きを作ってから戻してください。');
+ if(!a.tickets.some(t=>t.id===undoEntry.ticket.id))a.tickets.splice(Math.min(undoEntry.index,a.tickets.length),0,undoEntry.ticket);
+ state.current=a.id;undoEntry=null;$('undoBar').hidden=true;$('ticketSearch').value='';changed();toast('チケットを元の位置に戻しました。');
+}
+function queueEdit(){
+ ++saveRevision;setSaveStatus('変更あり・保存待ち');clearTimeout(saveTimer);clearTimeout(previewTimer);
+ saveTimer=setTimeout(()=>persist(),450);previewTimer=setTimeout(()=>renderPoster().catch(()=>toast('プレビューを更新できませんでした。')),350);
+}
+function flushEdits(){clearTimeout(previewTimer);refresh();return persist()}
+function encodeTicketCanvas(canvas){
+ const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+ for(let i=3;i<pixels.length;i+=4)if(pixels[i]!==255)return canvas.toDataURL('image/png');
+ const webp=canvas.toDataURL('image/webp',.9);
+ return webp.startsWith('data:image/webp;')?webp:canvas.toDataURL('image/jpeg',.9);
+}
+function posterPlan(album){
+ const formats={a4:[2480,3508],wallpaper:[1080,1920],portrait:[1080,1350],square:[1080,1080]};
+ const fixed=formats[album.posterSize],w=fixed?fixed[0]:1200,f=w/1200,margin=80*f,gap=24*f,top=270*f,bottom=110*f;
+ const n=Math.max(1,album.tickets.length),requested=album.layout==='grid3'?3:album.layout==='grid'?2:1;
+ let columns=requested,rows,cellW,cellH,metaHeight,h;
+ if(fixed){
+  h=fixed[1];let best=-1;
+  for(let c=1;c<=Math.min(6,n);c++){
+   const r=Math.ceil(n/c),cw=(w-2*margin-(c-1)*gap)/c,ch=(h-top-bottom-(r-1)*gap)/r,m=album.showDates?Math.min(48*f,ch*.22):0;
+   const score=Math.min(cw,(ch-m)*2.4);
+   if(score>best){best=score;columns=c;rows=r;cellW=cw;cellH=ch;metaHeight=m}
+  }
+ }else{
+  do{
+   rows=Math.ceil(n/columns);cellW=(w-2*margin-(columns-1)*gap)/columns;metaHeight=album.showDates?44:0;cellH=cellW/2.4+metaHeight;
+   h=Math.ceil(Math.max(1400,top+rows*cellH+(rows-1)*gap+bottom));
+   if(h<=12000||columns>=3)break;columns++;
+  }while(true);
+ }
+ return {w,h,columns,rows,cellW,cellH,metaHeight,margin,gap,top,adjusted:columns!==requested};
+}
+function askConfirmation(heading,message){
+ return new Promise(resolve=>{const dialog=$('confirmDialog');$('confirmHeading').textContent=heading;$('confirmMessage').textContent=message;
+ dialog.returnValue='';dialog.addEventListener('close',()=>resolve(dialog.returnValue==='yes'),{once:true});
+ $('confirmAccept').onclick=()=>dialog.close('yes');$('confirmCancel').onclick=()=>dialog.close('no');dialog.showModal();$('confirmCancel').focus();});
+}
+function showEditor(){overviewVisible=false;$('albumOverview').hidden=true;$('editorWorkspace').hidden=false;$('topImport').hidden=false}
+function showOverview(){if(busy)return;overviewVisible=true;renderOverview();$('albumOverview').hidden=false;$('editorWorkspace').hidden=true;$('topImport').hidden=true;$('albumOverview').scrollIntoView({behavior:'smooth',block:'start'})}
+function renderOverview(){
+ const nodes=state.albums.map(a=>{
+  const button=document.createElement('button');button.className='album-card';
+  const cover=document.createElement('div');cover.className='album-card-cover';
+  if(a.tickets.length){for(const t of a.tickets.slice(0,3)){const img=document.createElement('img');img.src=t.image;img.alt='';img.loading='lazy';cover.append(img)}}else{cover.textContent='YOUR NEXT MEMORY'}
+  const title=document.createElement('strong');title.textContent=a.title;
+  const sub=document.createElement('span');sub.textContent=`${a.tickets.length} TICKETS`;
+  button.append(cover,title,sub);button.setAttribute('aria-label',a.title+'を開く');button.onclick=()=>{if(busy)return;state.current=a.id;$('ticketSearch').value='';showEditor();changed()};return button;
+ });$('albumCards').replaceChildren(...nodes);
+}
+function openTransfer(id){
+ if(busy)return;if(state.albums.length<2)return toast('先に移動・コピー先のアルバムを作成してください。');
+ const a=current(),t=a.tickets.find(t=>t.id===id);if(!t)return;transferTarget={albumId:a.id,ticketId:id};$('transferTitle').textContent=t.title;$('transferError').textContent='';
+ $('destinationAlbum').replaceChildren(...state.albums.filter(b=>b.id!==a.id).map(b=>{const option=document.createElement('option');option.value=b.id;option.textContent=b.title;return option}));$('transferDialog').showModal();
+}
+function transferTicket(sourceId,ticketId,destinationId,mode){
+ if(!['move','copy'].includes(mode)||sourceId===destinationId)throw new Error('移動先と操作を選んでください。');
+ const source=state.albums.find(a=>a.id===sourceId),destination=state.albums.find(a=>a.id===destinationId),index=source?.tickets.findIndex(t=>t.id===ticketId);
+ if(!source||!destination||index<0)throw new Error('チケットかアルバムが見つかりません。');
+ if(destination.tickets.length>=60)throw new Error('移動先のアルバムが60枚に達しています。');
+ const ticket=source.tickets[index];destination.tickets.push(mode==='copy'?{...ticket,id:uid()}:ticket);
+ destination.sample=false;if(mode==='move')source.tickets.splice(index,1);
+ return destination;
+}
+async function confirmTransfer(event){
+ event.preventDefault();if(busy||!transferTarget)return;
+ try{const mode=document.querySelector('input[name="transferMode"]:checked')?.value||'move';const target=transferTicket(transferTarget.albumId,transferTarget.ticketId,$('destinationAlbum').value,mode);$('transferDialog').close();transferTarget=null;refresh();const saved=await persist();toast(`${target.title}に${mode==='copy'?'コピー':'移動'}しました。${saved?'':'端末未保存のためバックアップを残してください。'}`)}catch(error){$('transferError').textContent=error.message}
+}
+function canonicalAlbum(album){
+ return {title:album.title,color:album.color,layout:album.layout,posterSize:album.posterSize||'free',showDates:album.showDates,sample:!!album.sample,tickets:album.tickets.map(t=>({title:t.title,artist:t.artist||'',date:t.date||'',venue:t.venue||'',image:t.image}))};
+}
+async function albumDigest(album){
+ const bytes=new TextEncoder().encode(JSON.stringify(canonicalAlbum(album)));
+ const hash=await globalThis.crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function uniqueRestoredAlbums(existing,incoming){
+ const seen=new Set();for(const album of existing)seen.add(await albumDigest(album));
+ const additions=[];let skipped=0;
+ for(const album of incoming){const hash=await albumDigest(album);if(seen.has(hash)){skipped++;continue}seen.add(hash);additions.push(album)}
+ return {additions,skipped};
+}
+$('transferForm').onsubmit=confirmTransfer;$('closeTransfer').onclick=()=>$('transferDialog').close();
+$('overviewNew').onclick=newAlbum;$('backToAlbum').onclick=()=>{showEditor();refresh()};
+
+$('ticketSearch').oninput=renderTicketList;$('ticketSort').onchange=sortCurrent;$('undoDelete').onclick=undoTicketDelete;
+$('editForm').onsubmit=saveTicketMetadata;$('closeEdit').onclick=()=>$('editDialog').close();
+$('newAlbum').onclick=$('newSmall').onclick=newAlbum;$('allAlbums').onclick=()=>showOverview();
+for(const id of ['topImport','addTicket'])$(id).onclick=()=>{if(busy)return;$('importProgress').textContent='';$('importDialog').showModal()};$('closeImport').onclick=()=>$('importDialog').close();$('fileInput').onchange=e=>importFiles([...e.target.files]);
+$('dropzone').ondragover=e=>{e.preventDefault();$('dropzone').classList.add('over')};$('dropzone').ondragleave=()=>$('dropzone').classList.remove('over');$('dropzone').ondrop=e=>{e.preventDefault();$('dropzone').classList.remove('over');importFiles([...e.dataTransfer.files])};
+$('help').onclick=()=>$('helpDialog').showModal();$('closeHelp').onclick=()=>$('helpDialog').close();
+$('albumTitle').oninput=()=>{if(busy)return;current().title=$('albumTitle').value.trim()||'無題のアルバム';queueEdit()};$('albumTitle').onchange=()=>flushEdits();
+$('saveAlbum').onclick=async()=>{if(busy)return;clearTimeout(previewTimer);refresh();if(await persist())toast('アルバムをこの端末に保存しました。')};
+$('deleteAlbum').onclick=async()=>{if(busy)return;const id=state.current;if(!await askConfirmation('アルバムを削除','アルバム内のチケットも削除されます。必要なら先にバックアップを残してください。'))return;state.albums=state.albums.filter(a=>a.id!==id);if(!state.albums.length)newAlbum();else{state.current=state.albums[0].id;changed()}if(overviewVisible)renderOverview()};
+$('posterColor').oninput=()=>{if(busy)return;current().color=$('posterColor').value;queueEdit()};document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{if(busy)return;current().color=b.dataset.color;changed()});$('posterLayout').onchange=()=>{if(busy)return;current().layout=$('posterLayout').value;changed()};$('posterSize').onchange=()=>{if(busy)return;current().posterSize=$('posterSize').value;changed()};$('showDates').onchange=()=>{if(busy)return;current().showDates=$('showDates').checked;changed()};
+$('download').onclick=async()=>{if(!current().tickets.length)return toast('まずチケットを取り込んでください。');$('download').disabled=true;try{const canvas=await renderPoster(true);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw new Error();downloadBlob(blob,'yotike-album-poster.png');toast('ポスターを書き出しました。')}catch{toast('画像を出力できませんでした。枚数を減らしてお試しください。')}finally{$('download').disabled=false}};
+$('backup').onclick=()=>{downloadBlob(new Blob([JSON.stringify({app:'yotike-album',version:1,state})],{type:'application/json'}),'yotike-album-backup.json');toast('アルバムのバックアップを書き出しました。')};$('restore').onclick=()=>$('restoreInput').click();
+$('restoreInput').onchange=async e=>{const f=e.target.files[0];if(!f||busy)return;busy=true;try{if(f.size>100*1024*1024)throw new Error('バックアップは100MB以下にしてください。');const d=JSON.parse(await f.text());if(d.app!=='yotike-album'||d.version!==1)throw new Error('YOTIKE ALBUMのバックアップを選んでください。');const next=validState(d.state);const result=await uniqueRestoredAlbums(state.albums,next.albums);if(state.albums.length+result.additions.length>50)throw new Error('保存できるアルバムは50件までです。');state.albums.push(...result.additions);if(result.additions.length)state.current=result.additions[0].id;refresh();if(result.additions.length)await persist();toast(`${result.additions.length}件を追加、同じ内容の${result.skipped}件をスキップしました。`)}catch(err){toast(err instanceof SyntaxError?'JSONを読み込めませんでした。':err.message)}finally{busy=false;e.target.value='';renderTicketList()}};
+$('mobileNew').onclick=newAlbum;$('mobileBackup').onclick=()=>$('backup').click();$('mobileRestore').onclick=()=>$('restoreInput').click();
+(async()=>{try{db=await openDB();const saved=await readDB();if(saved){state=validState(saved,true);setSaveStatus('この端末に保存済み')}else{state=makeSample();await persist()}}catch{state=makeSample();toast('保存機能を利用できません。画像保存とバックアップは利用できます。')}refresh()})();
+</script></body></html>
